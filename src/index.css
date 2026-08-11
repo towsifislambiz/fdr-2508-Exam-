@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #07040d;
+  color: #f3f4f6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Typography */
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Gradient Text Effect */
+.text-gradient-purple-pink {
+  background: linear-gradient(135deg, #d8b4fe 0%, #c084fc 40%, #e879f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-btn {
+  background: linear-gradient(90deg, #ec4899 0%, #a855f7 50%, #3b82f6 100%);
+}
+
+/* Glassmorphism Card Container */
+.nova-glass-card {
+  background: rgba(15, 12, 30, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(168, 85, 247, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Glowing Border effect */
+.nova-glow-border {
+  position: relative;
+}
+.nova-glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.5), rgba(168, 85, 247, 0.2), rgba(59, 130, 246, 0.4));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Input Fields styling matching screenshot */
+.nova-input-group {
+  background: rgba(22, 18, 42, 0.65);
+  border: 1px solid rgba(147, 51, 234, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nova-input-group:focus-within {
+  background: rgba(28, 22, 54, 0.85);
+  border-color: rgba(168, 85, 247, 0.7);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.25), inset 0 0 10px rgba(168, 85, 247, 0.1);
+}
+
+.nova-input-group input {
+  color: #f3f4f6;
+  outline: none;
+}
+
+.nova-input-group input::placeholder {
+  color: #8b85a1;
+}
+
+/* Checkbox Style */
+.nova-checkbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(26, 21, 48, 0.7);
+  border: 1px solid rgba(147, 51, 234, 0.35);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: all 0.2s ease;
+}
+
+.nova-checkbox:checked {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  border-color: #d8b4fe;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.nova-checkbox:checked::before {
+  content: "✓";
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Social Buttons */
+.nova-social-btn {
+  background: rgba(26, 21, 51, 0.55);
+  border: 1px solid rgba(147, 51, 234, 0.25);
+  transition: all 0.25s ease;
+}
+
+.nova-social-btn:hover {
+  background: rgba(38, 30, 74, 0.85);
+  border-color: rgba(168, 85, 247, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.2);
+}
+
+/* Pulsing background lights */
+@keyframes floatGlow {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-15px) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+.animate-float-glow {
+  animation: floatGlow 6s ease-in-out infinite;
+}
+
+/* Bottom mesh curve wave */
+.nova-wave-bottom {
+  background: radial-gradient(ellipse at 50% 100%, rgba(147, 51, 234, 0.45) 0%, rgba(15, 12, 30, 0) 70%);
+}
